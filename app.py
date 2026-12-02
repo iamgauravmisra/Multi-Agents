@@ -1,7 +1,8 @@
 import html
+import os
 import time
 import streamlit as st
-from agents import build_reader_agent, build_search_agent, writer_chain, critic_chain
+from dotenv import load_dotenv
 
 # ── Page config ──────────────────────────────────────────────────────────────
 st.set_page_config(
@@ -10,6 +11,35 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="collapsed",
 )
+
+# ── Load env vars (.env locally, st.secrets on Streamlit Cloud) ───────────────
+load_dotenv()
+try:
+    for _key in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "TAVILY_API_KEY"):
+        if not os.getenv(_key) and _key in st.secrets:
+            os.environ[_key] = str(st.secrets[_key])
+except Exception:
+    pass
+
+_missing = []
+if not (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")):
+    _missing.append("GEMINI_API_KEY")
+if not os.getenv("TAVILY_API_KEY"):
+    _missing.append("TAVILY_API_KEY")
+
+if _missing:
+    st.error(
+        f"Missing required API key(s): {', '.join(_missing)}.\n\n"
+        "On **Streamlit Community Cloud**, open **Manage app → Settings → Secrets** and add:\n"
+        "```toml\n"
+        'GEMINI_API_KEY = "your-gemini-api-key"\n'
+        'TAVILY_API_KEY = "your-tavily-api-key"\n'
+        "```\n"
+        "Locally, add them to your `.env` file."
+    )
+    st.stop()
+
+from agents import build_reader_agent, build_search_agent, writer_chain, critic_chain
 
 # ── Custom CSS (Light Theme) ──────────────────────────────────────────────────
 st.markdown("""
