@@ -1,0 +1,61 @@
+# Core LLM + LangChain ecosystem
+langchain>=0.2.0
+langchain-core>=0.2.0
+langchain-community>=0.2.0
+langchain-openai>=0.1.0
+
+# OpenAI
+openai>=1.30.0
+
+# Google Gemini (free tier via Google AI Studio)
+langchain-google-genai>=4.0.0
+google-genai>=1.0.0
+
+# Open-source / Free-to-use LLMs
+# Local models via Ollama (Llama, Qwen, Gemma, Mistral, DeepSeek, etc.)
+langchain-ollama>=1.0.0
+ollama>=0.4.0
+
+# Hugging Face open-source models (Inference API / Hub)
+langchain-huggingface>=1.0.0
+huggingface-hub>=0.25.0
+
+# Groq (free-tier fast API for open-source models)
+langchain-groq>=1.0.0
+groq>=0.15.0
+
+# Search Tools (Tavily + free DuckDuckGo alternative with no API key)
+tavily-python>=0.3.0
+ddgs>=9.0.0
+
+# Web scraping
+beautifulsoup4>=4.12.0
+requests>=2.31.0
+lxml>=5.0.0
+
+# Environment variables
+python-dotenv>=1.0.0
+
+# Async support (important for agents/tools)
+aiohttp>=3.9.0
+
+# Data handling (optional but useful in pipelines)
+pandas>=2.0.0
+
+# Token counting / text utils
+tiktoken>=0.6.0
+
+# Logging / debugging (optional but recommended)
+rich>=13.7.0
+
+# Retry + robustness
+tenacity>=8.2.0
+
+# JSON handling improvements
+orjson>=3.9.0
+
+# Typing support (helps in bigger projects)
+pydantic>=2.5.0
+
+# Optional (for advanced parsing / HTML cleanup)
+html5lib>=1.1
